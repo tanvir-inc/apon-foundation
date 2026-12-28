@@ -1209,8 +1209,8 @@ img{
 
 .program-modal-close {
     position: absolute;
-    top: 1rem;
-    right: 1.2rem;
+    top: .75rem;
+    right: .75rem;
     width: 36px;
     height: 36px;
     border: 1px solid var(--border);
