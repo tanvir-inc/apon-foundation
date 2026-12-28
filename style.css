@@ -1012,3 +1012,135 @@ img{
 .reveal{
     opacity:1;
     transform:none}}
+
+
+
+
+/* ===== MOBILE RESPONSIVE IMPROVEMENTS ===== */
+
+@media (max-width: 760px) {
+
+    /* Better mobile navigation */
+    .brand img {
+        width: 85px !important;
+        height: 85px !important;
+        object-fit: contain;
+    }
+
+    .sidebar {
+        max-width: 85vw;
+        overflow-y: auto;
+    }
+
+    /* Hero section */
+    .hero {
+        min-height: auto;
+        padding: 5.5rem 1.1rem 4rem;
+        grid-template-columns: 1fr;
+    }
+
+    .hero-copy {
+        width: 100%;
+    }
+
+    .hero h1 {
+        overflow-wrap: break-word;
+    }
+
+    .hero-sub {
+        font-size: .9rem;
+        line-height: 1.8;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-actions .btn,
+    .involve-actions .btn {
+        width: 100%;
+    }
+
+    .hero-art {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    /* Section headings */
+    .section-heading h2,
+    .impact-heading h2 {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+
+    /* Program cards */
+    .program-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .program-card {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Impact cards */
+    .impact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .impact-card {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Contact form */
+    .contact-form {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .contact-form .btn {
+        width: 100%;
+    }
+
+    /* Footer */
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer > a:last-child {
+        margin-left: 0;
+    }
+}
+
+/* Extra-small phones */
+@media (max-width: 390px) {
+
+    .section {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .program-grid,
+    .impact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-art {
+        min-height: 280px;
+    }
+
+    .float-card {
+        max-width: 155px;
+        padding: .55rem;
+    }
+
+    .contact-item strong {
+        font-size: .78rem;
+    }
+}
