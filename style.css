@@ -1144,3 +1144,109 @@ img{
         font-size: .78rem;
     }
 }
+
+
+/* ===== PROGRAM DETAILS MODAL ===== */
+
+.program-modal[hidden] {
+    display: none;
+}
+
+.program-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.program-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .78);
+    backdrop-filter: blur(6px);
+}
+
+.program-modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 620px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 2.2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .5);
+    animation: modalAppear .25s ease;
+}
+
+.program-modal-label {
+    color: var(--accent);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.program-modal-content h2 {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    margin: .8rem 0 1rem;
+}
+
+.program-modal-body {
+    color: var(--text-muted);
+    font-size: .9rem;
+    line-height: 1.9;
+}
+
+.program-modal-body p {
+    margin-bottom: 1rem;
+}
+
+.program-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.program-modal-close:hover {
+    background: var(--accent-dim);
+    color: var(--accent);
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .program-modal-content {
+        padding: 1.5rem;
+    }
+
+    .program-modal-content h2 {
+        font-size: 1.4rem;
+    }
+}
