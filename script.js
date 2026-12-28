@@ -67,5 +67,9 @@
     status.textContent = 'Opening your email app with the message prepared…';
     window.location.href = `mailto:ttahsin451@gmail.com?subject=${subject}&body=${body}`;
   });
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const yearElement = document.getElementById('year');
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
 })();
