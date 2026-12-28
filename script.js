@@ -56,18 +56,50 @@
   }, { threshold: 0.45 });
   document.querySelectorAll('.count').forEach(el => countObserver.observe(el));
 
-  const form = document.getElementById('contactForm');
-  const status = document.getElementById('formStatus');
-  form.addEventListener('submit', event => {
+  
+const form = document.getElementById('contactForm');
+const status = document.getElementById('formStatus');
+
+if (form) {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
+
     if (!form.reportValidity()) return;
+
+    const button = form.querySelector('button[type="submit"]');
     const data = new FormData(form);
-    const subject = encodeURIComponent(`[APON Foundation website] ${data.get('subject')}`);
-    const body = encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`);
-    status.textContent = 'Opening your email app with the message prepared…';
-    window.location.href = `mailto:ttahsin451@gmail.com?subject=${subject}&body=${body}`;
+
+    button.disabled = true;
+    status.textContent = 'Sending your message...';
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: data.get('name'),
+          email: data.get('email'),
+          subject: data.get('subject'),
+          message: data.get('message')
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Unable to send your message.');
+      }
+
+      status.textContent = 'Thank you! Your message has been received.';
+      form.reset();
+    } catch (error) {
+      status.textContent = error.message || 'Something went wrong. Please try again.';
+    } finally {
+      button.disabled = false;
+    }
   });
-  const yearElement = document.getElementById('year');
+}
+
 
 if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
