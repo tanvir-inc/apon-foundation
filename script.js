@@ -72,4 +72,87 @@
 if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
+
+
+  // ===== PROGRAM DETAILS MODAL =====
+
+  const programModal = document.getElementById('programModal');
+  const modalTitle = document.getElementById('programModalTitle');
+  const modalBody = document.getElementById('programModalBody');
+  const modalClose = programModal.querySelector('.program-modal-close');
+  const modalOverlay = programModal.querySelector('.program-modal-overlay');
+
+  const programDetails = {
+    education: {
+      title: 'APON Education Project',
+      description: 'APON works to provide basic education and nutritional support to underprivileged children, including child laborers. The initiative aims to improve access to learning and create better opportunities for children.'
+    },
+    vocational: {
+      title: 'Vocational Training',
+      description: 'APON supports people from disadvantaged communities through skills development and vocational training. The goal is to help participants build practical skills, improve their employment opportunities and move towards financial independence.'
+    },
+    health: {
+      title: 'Health & Hygiene',
+      description: 'APON supports better health and hygiene for children, families and underserved communities through health-related assistance and awareness initiatives.'
+    },
+    relief: {
+      title: 'Disaster & Relief',
+      description: 'APON provides humanitarian assistance and relief materials to people affected by natural disasters and emergencies, helping vulnerable communities meet their basic needs.'
+    },
+    climate: {
+      title: 'Environment & Climate Change',
+      description: 'APON works on community-focused environmental sustainability and climate resilience initiatives to support awareness and stronger, more resilient communities.'
+    },
+    research: {
+      title: 'Research & Development',
+      description: 'Research and development support APON’s broader community development work, helping inform initiatives and improve the organization’s approach to social challenges.'
+    },
+    women: {
+      title: 'Women Empowerment',
+      description: 'APON supports women’s self-reliance through skills development, awareness and opportunities that can help women strengthen their livelihoods and financial independence.'
+    }
+  };
+
+  let previousFocus = null;
+
+  // Open the matching program
+  document.querySelectorAll('.program-card a[data-program]').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+
+      const program = programDetails[link.dataset.program];
+      if (!program) return;
+
+      previousFocus = link;
+
+      modalTitle.textContent = program.title;
+      modalBody.innerHTML = `<p>${program.description}</p>`;
+
+      programModal.hidden = false;
+      document.body.classList.add('modal-open');
+
+      modalClose.focus();
+    });
+  });
+
+  // Close modal
+  function closeProgramModal() {
+    programModal.hidden = true;
+    document.body.classList.remove('modal-open');
+
+    if (previousFocus) {
+      previousFocus.focus();
+    }
+  }
+
+  modalClose.addEventListener('click', closeProgramModal);
+  modalOverlay.addEventListener('click', closeProgramModal);
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !programModal.hidden) {
+      closeProgramModal();
+    }
+  });
+
+  
 })();
