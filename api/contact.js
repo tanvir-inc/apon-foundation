@@ -1,6 +1,15 @@
 
 import { sql } from './_lib/db.js';
 import { validEmail } from './_lib/auth.js';
+import nodemailer from 'nodemailer';
+
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.GMAIL_USER,
+    pass: process.env.GMAIL_APP_PASSWORD
+  }
+});
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -32,10 +41,31 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'One or more fields are too long.' });
     }
 
+    // Save the message in Neon first.
     await sql`
       INSERT INTO messages (name, email, subject, message)
       VALUES (${cleanName}, ${cleanEmail}, ${cleanSubject}, ${cleanMessage})
     `;
+
+    // Send the email notification.
+    try {
+      await transporter.sendMail({
+        from: process.env.GMAIL_USER,
+        to: process.env.CONTACT_TO,
+        replyTo: cleanEmail,
+        subject: `APON Website: ${cleanSubject}`,
+        text: `New contact form submission
+
+Name: ${cleanName}
+Email: ${cleanEmail}
+Subject: ${cleanSubject}
+
+Message:
+${cleanMessage}`
+      });
+    } catch (emailError) {
+      console.error('Email notification failed:', emailError);
+    }
 
     return res.status(201).json({
       success: true,
@@ -43,6 +73,8 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error('Contact form error:', error);
-    return res.status(500).json({ error: 'Unable to send your message. Please try again.' });
+    return res.status(500).json({
+      error: 'Unable to send your message. Please try again.'
+    });
   }
 }
