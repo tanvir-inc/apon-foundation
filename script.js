@@ -81,7 +81,8 @@ if (form) {
   email: data.get('email'),
   subject: data.get('subject'),
   message: data.get('message'),
-  website: data.get('website')
+  website: data.get('website'),
+  turnstileToken: data.get('cf-turnstile-response')
 })
       });
 
