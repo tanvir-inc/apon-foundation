@@ -24,7 +24,33 @@ if (website) {
     message: 'Your message has been received.'
   });
 }
+    if (!turnstileToken) {
+  return res.status(400).json({
+    error: 'Please complete the security verification.'
+  });
+}
 
+const verificationResponse = await fetch(
+  'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+  {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: new URLSearchParams({
+      secret: process.env.TURNSTILE_SECRET_KEY,
+      response: turnstileToken
+    })
+  }
+);
+
+const verificationResult = await verificationResponse.json();
+
+if (!verificationResult.success) {
+  return res.status(403).json({
+    error: 'Security verification failed. Please try again.'
+  });
+}
     const cleanName = String(name || '').trim();
     const cleanEmail = String(email || '').trim().toLowerCase();
     const cleanSubject = String(subject || '').trim();
