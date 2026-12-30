@@ -77,11 +77,12 @@ if (form) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: data.get('name'),
-          email: data.get('email'),
-          subject: data.get('subject'),
-          message: data.get('message')
-        })
+  name: data.get('name'),
+  email: data.get('email'),
+  subject: data.get('subject'),
+  message: data.get('message'),
+  website: data.get('website')
+})
       });
 
       const result = await response.json();
