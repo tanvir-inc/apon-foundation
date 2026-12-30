@@ -47,6 +47,43 @@ if (website) {
       return res.status(400).json({ error: 'One or more fields are too long.' });
     }
 
+// Limit each visitor to 5 submissions every 15 minutes.
+const forwardedFor = req.headers['x-forwarded-for'];
+const clientIp = (
+  Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor || ''
+).split(',')[0].trim();
+
+if (!clientIp) {
+  return res.status(503).json({
+    error: 'Unable to verify your connection. Please try again.'
+  });
+}
+
+const ipHash = createHash('sha256').update(clientIp).digest('hex');
+
+const [limit] = await sql`
+  INSERT INTO contact_rate_limits (ip_hash, window_started_at, request_count)
+  VALUES (${ipHash}, now(), 1)
+  ON CONFLICT (ip_hash) DO UPDATE SET
+    request_count = CASE
+      WHEN contact_rate_limits.window_started_at <= now() - interval '15 minutes'
+      THEN 1
+      ELSE contact_rate_limits.request_count + 1
+    END,
+    window_started_at = CASE
+      WHEN contact_rate_limits.window_started_at <= now() - interval '15 minutes'
+      THEN now()
+      ELSE contact_rate_limits.window_started_at
+    END
+  RETURNING request_count
+`;
+
+if (limit.request_count > 5) {
+  return res.status(429).json({
+    error: 'Too many messages. Please try again in 15 minutes.'
+  });
+}
+    
     // Save the message in Neon first.
     await sql`
       INSERT INTO messages (name, email, subject, message)
