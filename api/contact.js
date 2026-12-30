@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { name, email, subject, message, website } = req.body || {};
+    const { name, email, subject, message, website, turnstileToken } = req.body || {};
 if (website) {
   return res.status(200).json({
     success: true,
