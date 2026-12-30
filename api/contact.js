@@ -17,7 +17,13 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { name, email, subject, message } = req.body || {};
+    const { name, email, subject, message, website } = req.body || {};
+if (website) {
+  return res.status(200).json({
+    success: true,
+    message: 'Your message has been received.'
+  });
+}
 
     const cleanName = String(name || '').trim();
     const cleanEmail = String(email || '').trim().toLowerCase();
