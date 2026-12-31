@@ -277,7 +277,10 @@ tbody td {
         <label class="check"><input type="checkbox" id="published"> Published (visible to everyone)</label>
         <label class="check"><input type="checkbox" id="show_in_nav"> Show in the site navigation (when published)</label>
         <p class="msg" id="form-msg" role="status"></p>
-        <button class="primary" style="max-width:220px" type="submit">Save page</button>
+        <div class="editor-actions">
+  <button class="primary" style="max-width:220px" type="submit">Save page</button>
+  <button type="button" id="cancel-edit">Cancel</button>
+</div>
       </form>
     </section>
   </main>
@@ -326,7 +329,10 @@ tbody td {
       }
     });
 
-    $('new').onclick = () => { edit(null); $('editor-panel').scrollIntoView({ behavior: 'smooth' }); $('title').focus(); };
+    $('cancel-edit').onclick = () => {
+  edit(null);
+  $('editor-panel').scrollIntoView({ behavior: 'smooth' });
+};
     $('content').addEventListener('input', preview);
 
     $('editor').addEventListener('submit', async (e) => {
