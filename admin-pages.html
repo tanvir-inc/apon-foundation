@@ -223,17 +223,25 @@ tbody td {
 }
   .editor-actions {
   display: flex;
-  align-items: center;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: flex-start;
   gap: 12px;
   margin-top: 1.5rem;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .editor-actions button {
-  min-height: 44px;
-  padding: .7rem 1.3rem;
+  width: auto;
+  max-width: none !important;
+  min-width: 140px;
+  min-height: 46px;
+  padding: .75rem 1.4rem;
+  margin: 0;
   border-radius: 9px;
+  font-size: .9rem;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 #cancel-edit {
@@ -245,6 +253,16 @@ tbody td {
 #cancel-edit:hover {
   background: #ffffff0a;
   border-color: var(--accent2);
+}
+
+@media(max-width: 480px) {
+  .editor-actions {
+    flex-wrap: wrap;
+  }
+
+  .editor-actions button {
+    flex: 1;
+  }
 }
 </style>
 </head>
