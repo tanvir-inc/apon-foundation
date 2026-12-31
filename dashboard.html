@@ -93,8 +93,6 @@
               <option value="">Select gender</option>
               <option>Male</option>
               <option>Female</option>
-              <option>Other</option>
-              <option>Prefer not to say</option>
             </select>
           </div>
           <div>
@@ -117,7 +115,16 @@
           </div>
           <div>
             <label for="phone">Phone number <span class="required-mark">*</span></label>
-            <input id="phone" name="phone" type="tel" required>
+            <input
+  id="phone"
+  name="phone"
+  type="tel"
+  inputmode="numeric"
+  pattern="01[3-9][0-9]{8}"
+  maxlength="11"
+  title="Enter an 11-digit Phone Number."
+  required
+>
           </div>
           <div>
             <label for="education">Education <span class="required-mark">*</span></label>
