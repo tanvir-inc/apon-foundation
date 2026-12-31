@@ -13,6 +13,11 @@ export default async function handler(req, res) {
   WHERE email = ${e}
 `;
     const u = rows[0];
+    if (u && u.password_hash && !u.email_verified) {
+  return res.status(403).json({
+    error: 'Please verify your email before logging in. Check your inbox for the verification link.'
+  });
+}
     if (u && !u.password_hash) {
       return res.status(400).json({ error: 'This account uses Google. Choose "Continue with Google".' });
     }
