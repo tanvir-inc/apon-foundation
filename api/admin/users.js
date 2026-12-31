@@ -9,27 +9,41 @@ export default async function handler(req, res) {
   const isSuperAdmin = me.role === 'super_admin';
 
   try {
-    if (req.method === 'GET') {
-  const users = await sql`
-    SELECT
-      id, name, email, role, created_at,
-      email_verified,
-      date_of_birth, gender, blood_group,
-      nationality, religion, phone,
-      present_address, permanent_address,
-      education, occupation,
-      emergency_contact_name, emergency_contact_phone,
-      profile_picture_url,
-      (password_hash IS NOT NULL) AS has_password,
-      (google_id IS NOT NULL) AS has_google,
-      profile_picture_data,
-      profile_picture_mime
-    FROM users
-    ORDER BY created_at DESC
-  `;
+    
+if (req.method === 'GET') {
+  let users;
+  if (isSuperAdmin) {
+    users = await sql`
+      SELECT
+        id, name, email, role, created_at,
+        email_verified,
+        date_of_birth, gender, blood_group,
+        nationality, religion, phone,
+        present_address, permanent_address,
+        education, occupation,
+        emergency_contact_name, emergency_contact_phone,
+        profile_picture_url,
+        profile_picture_data,
+        profile_picture_mime,
+        (password_hash IS NOT NULL) AS has_password,
+        (google_id IS NOT NULL) AS has_google
+      FROM users
+      ORDER BY created_at DESC
+    `;
+  } else {
+    users = await sql`
+      SELECT
+        id, name, email, role, created_at,
+        (password_hash IS NOT NULL) AS has_password,
+        (google_id IS NOT NULL) AS has_google
+      FROM users
+      ORDER BY created_at DESC
+    `;
+  }
 
   return res.json({ users, meId: me.id, myRole: me.role });
 }
+
 
     if (req.method === 'POST') {
       const { name = '', email = '', password = '', role = 'user' } = req.body || {};
