@@ -221,6 +221,31 @@ tbody td {
     font-size: 1.3rem;
   }
 }
+  .editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.editor-actions button {
+  min-height: 44px;
+  padding: .7rem 1.3rem;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+#cancel-edit {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+#cancel-edit:hover {
+  background: #ffffff0a;
+  border-color: var(--accent2);
+}
 </style>
 </head>
 <body>
