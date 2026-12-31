@@ -595,9 +595,10 @@ $('page-image').addEventListener('change', async () => {
   status.textContent = 'Uploading image...';
 
   try {
-    const signed = await api('/admin/upload-image', {
-      method: 'POST'
-    });
+    const signed = await api('/admin/pages', {
+  method: 'POST',
+  body: { action: 'upload-image' }
+});
 
     const data = new FormData();
     data.append('file', file);
