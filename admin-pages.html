@@ -207,7 +207,16 @@
       <p class="msg" id="list-msg" role="alert"></p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Title</th><th>URL</th><th>Status</th><th>In nav</th><th>Updated</th><th>Actions</th></tr></thead>
+          <thead>
+  <tr>
+    <th>Page Title</th>
+    <th>Page Link</th>
+    <th>Publication</th>
+    <th>Navigation</th>
+    <th>Last Updated</th>
+    <th>Manage</th>
+  </tr>
+</thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
@@ -269,7 +278,7 @@
           <td>${esc(p.title)}</td>
           <td><a href="/p/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">/p/${esc(p.slug)}</a></td>
           <td>${p.published ? '<span class="badge">Published</span>' : '<span class="muted">Draft</span>'}</td>
-          <td>${p.show_in_nav ? 'Yes' : 'No'}</td>
+          <td>${p.show_in_nav ? 'Shown' : 'Hidden'}</td>
           <td>${fmtDate(p.updated_at)}</td>
           <td><div class="row-actions">
             <button data-act="edit">Edit</button>
