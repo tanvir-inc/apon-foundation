@@ -360,6 +360,27 @@ loadProfilePicture();
         return;
       }
 
+      if (!/^01[3-9][0-9]{8}$/.test($('phone').value)) {
+  msg.className = 'msg';
+  msg.textContent = 'Enter a valid 11-digit Bangladeshi phone number starting with 013 to 019.';
+  $('phone').focus();
+  return;
+}
+
+if (!isValidDateOfBirth($('date_of_birth').value)) {
+  msg.className = 'msg';
+  msg.textContent = 'Please enter a valid date of birth. Future dates are not allowed.';
+  $('date_of_birth').focus();
+  return;
+}
+
+if (!['Male', 'Female'].includes($('gender').value)) {
+  msg.className = 'msg';
+  msg.textContent = 'Please select Male or Female.';
+  $('gender').focus();
+  return;
+}
+
       const body = {};
       requiredFields.concat(optionalFields).forEach(id => {
         body[id] = $(id).value.trim();
