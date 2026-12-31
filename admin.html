@@ -6,6 +6,122 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin · APON Foundation</title>
   <link rel="stylesheet" href="auth.css">
+  <style>
+  #profile-dialog {
+    width: min(760px, 92vw);
+    max-width: 760px;
+    max-height: 88vh;
+    padding: 0;
+    border: 1px solid #294b3c;
+    border-radius: 18px;
+    background: #10251c;
+    color: #edf7f0;
+    box-shadow: 0 24px 80px #0009;
+    overflow: auto;
+  }
+
+  #profile-dialog::backdrop {
+    background: rgba(0, 0, 0, .72);
+    backdrop-filter: blur(4px);
+  }
+
+  #profile-dialog .panel {
+    padding: 26px;
+    background: transparent;
+  }
+
+  #profile-dialog .profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 8px 0 24px;
+    border-bottom: 1px solid #294b3c;
+    margin-bottom: 24px;
+  }
+
+  #profile-dialog .profile-avatar {
+    width: 104px;
+    height: 104px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #70b58b;
+    background: #203c2e;
+  }
+
+  #profile-dialog .profile-heading h2 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+  }
+
+  #profile-dialog .profile-heading p {
+    margin: 0;
+    color: #a9c5b3;
+  }
+
+  #profile-dialog .profile-section {
+    margin: 22px 0;
+  }
+
+  #profile-dialog .profile-section h3 {
+    color: #8bd3a5;
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+
+  #profile-dialog .profile-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  #profile-dialog .profile-field {
+    padding: 13px 15px;
+    border: 1px solid #294b3c;
+    border-radius: 10px;
+    background: #193328;
+    overflow-wrap: anywhere;
+  }
+
+  #profile-dialog .profile-field small {
+    display: block;
+    color: #a9c5b3;
+    margin-bottom: 6px;
+  }
+
+  #profile-dialog .profile-field strong {
+    font-size: .95rem;
+    font-weight: 500;
+  }
+
+  #profile-dialog .profile-close {
+    display: flex;
+    justify-content: flex-end;
+    position: sticky;
+    bottom: 0;
+    padding-top: 16px;
+    background: #10251c;
+  }
+
+  @media (max-width: 560px) {
+    #profile-dialog .profile-fields {
+      grid-template-columns: 1fr;
+    }
+
+    #profile-dialog .profile-header {
+      align-items: flex-start;
+    }
+
+    #profile-dialog .profile-avatar {
+      width: 76px;
+      height: 76px;
+    }
+
+    #profile-dialog .panel {
+      padding: 18px;
+    }
+  }
+</style>
 </head>
 <body>
   <header class="top">
