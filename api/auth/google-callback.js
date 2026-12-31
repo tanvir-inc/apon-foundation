@@ -39,7 +39,12 @@ export default async function handler(req, res) {
 
     await setSession(res, user);
     addCookie(res, 'oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/api/auth; Max-Age=0');
-    redirect(res, user.role === 'admin' ? '/admin.html' : '/dashboard.html');
+    redirect(
+  res,
+  ['admin', 'super_admin'].includes(user.role)
+    ? '/admin.html'
+    : '/dashboard.html'
+);
   } catch (err) {
     console.error(err);
     fail('google');
