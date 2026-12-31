@@ -11,7 +11,10 @@ async function api(path, { method = 'GET', body } = {}) {
   return data;
 }
 
-const homeFor = (user) => (user.role === 'admin' ? '/admin.html' : '/dashboard.html');
+const homeFor = (user) =>
+  (user.role === 'admin' || user.role === 'super_admin')
+    ? '/admin.html'
+    : '/dashboard.html';
 
 async function currentUser() {
   try { return (await api('/auth/me')).user; } catch { return null; }
@@ -21,7 +24,12 @@ async function currentUser() {
 async function guard(role) {
   const user = await currentUser();
   if (!user) { location.href = '/login.html'; return null; }
-  if (role && user.role !== role) { location.href = homeFor(user); return null; }
+  if (role && !(role === 'admin'
+  ? ['admin', 'super_admin'].includes(user.role)
+  : user.role === role)) {
+  location.href = homeFor(user);
+  return null;
+}
   return user;
 }
 
