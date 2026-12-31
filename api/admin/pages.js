@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { sql } from '../_lib/db.js';
 import { requireAdmin } from '../_lib/auth.js';
 
@@ -14,7 +15,32 @@ export default async function handler(req, res) {
         FROM pages ORDER BY updated_at DESC`;
       return res.json({ pages });
     }
+if (req.method === 'POST' && req.body?.action === 'upload-image') {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+  const apiKey = process.env.CLOUDINARY_API_KEY;
+  const apiSecret = process.env.CLOUDINARY_API_SECRET;
 
+  if (!cloudName || !apiKey || !apiSecret) {
+    return res.status(500).json({
+      error: 'Cloudinary is not configured correctly.'
+    });
+  }
+
+  const timestamp = Math.floor(Date.now() / 1000);
+  const folder = 'apon/pages';
+
+  const signature = createHash('sha1')
+    .update(`folder=${folder}&timestamp=${timestamp}${apiSecret}`)
+    .digest('hex');
+
+  return res.status(200).json({
+    cloudName,
+    apiKey,
+    timestamp,
+    folder,
+    signature
+  });
+}
     if (req.method === 'POST' || req.method === 'PATCH') {
       const { id, title = '', slug = '', content = '', published = false, show_in_nav = false } = req.body || {};
       const t = String(title).trim();
