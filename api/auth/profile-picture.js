@@ -1,6 +1,12 @@
-
 import { sql } from '../_lib/db.js';
 import { getUser } from '../_lib/auth.js';
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: '3mb'
+    }
+  }
+};
 
 const MAX_SIZE = 2 * 1024 * 1024;
 
