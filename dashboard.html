@@ -29,6 +29,19 @@
 
   <main hidden id="app">
     <h1 id="hello">My dashboard</h1>
+    <div class="panel" style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap">
+  <img id="profilePicture"
+       src="https://placehold.co/120x120?text=Profile"
+       alt="Profile picture"
+       style="width:110px;height:110px;object-fit:cover;border-radius:50%;border:2px solid var(--accent)">
+  <div>
+    <h2 class="section-title">Profile picture</h2>
+    <p class="section-note">JPG, PNG or WebP · Maximum 2 MB</p>
+    <input type="file" id="pictureInput" accept="image/jpeg,image/png,image/webp">
+    <button type="button" id="removePicture">Remove picture</button>
+    <p class="msg" id="pictureMessage" role="status"></p>
+  </div>
+</div>
     <p class="muted">Manage your personal information and account.</p>
 
     <div class="grid">
@@ -218,6 +231,84 @@
     });
 
     $('logout').onclick = logout;
+
+    
+async function loadProfilePicture() {
+  try {
+    const { picture } = await api('/auth/profile-picture');
+    if (picture) {
+      $('profilePicture').src = picture;
+    }
+  } catch (err) {
+    console.error('Could not load profile picture:', err);
+  }
+}
+
+$('pictureInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  const msg = $('pictureMessage');
+
+  if (!file) return;
+
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    msg.textContent = 'Please choose a JPG, PNG or WebP image.';
+    e.target.value = '';
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    msg.textContent = 'Image must be smaller than 2 MB.';
+    e.target.value = '';
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = async () => {
+    try {
+      await api('/auth/profile-picture', {
+        method: 'PUT',
+        body: { picture: reader.result }
+      });
+
+      $('profilePicture').src = reader.result;
+      msg.className = 'msg ok';
+      msg.textContent = 'Profile picture updated successfully.';
+    } catch (err) {
+      msg.className = 'msg';
+      msg.textContent = err.message;
+    }
+  };
+
+  reader.onerror = () => {
+    msg.className = 'msg';
+    msg.textContent = 'Could not read the selected image.';
+  };
+
+  reader.readAsDataURL(file);
+});
+
+$('removePicture').addEventListener('click', async () => {
+  const msg = $('pictureMessage');
+  const button = $('removePicture');
+
+  button.disabled = true;
+
+  try {
+    await api('/auth/profile-picture', { method: 'DELETE' });
+
+    $('profilePicture').removeAttribute('src');
+    msg.className = 'msg ok';
+    msg.textContent = 'Profile picture removed.';
+  } catch (err) {
+    msg.className = 'msg';
+    msg.textContent = err.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+loadProfilePicture();
 
     $('profile').addEventListener('submit', async (e) => {
       e.preventDefault();
