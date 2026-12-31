@@ -27,8 +27,18 @@
   <script src="auth.js"></script>
   <script>
     bindAuthForm(document.getElementById('form'), '/auth/login');
-    const err = new URLSearchParams(location.search).get('error');
-    if (err) document.querySelector('.msg').textContent = GOOGLE_ERRORS[err] || 'Something went wrong.';
+    const params = new URLSearchParams(location.search);
+const msg = document.querySelector('.msg');
+
+if (params.get('verified') === '1') {
+  msg.textContent = 'Email verified successfully! You can now log in.';
+  msg.className = 'msg ok';
+} else if (params.get('error') === 'verification') {
+  msg.textContent = 'This verification link is invalid or has expired. Please contact support.';
+} else {
+  const err = params.get('error');
+  if (err) msg.textContent = GOOGLE_ERRORS[err] || 'Something went wrong.';
+}
     currentUser().then((u) => { if (u) location.href = homeFor(u); });
   </script>
 </body>
