@@ -90,6 +90,12 @@
         </table>
       </div>
     </section>
+        <dialog id="profile-dialog">
+      <div class="panel">
+        <button id="close-profile" type="button">Close</button>
+        <div id="profile-details"></div>
+      </div>
+    </dialog>
   </main>
 
   <script src="auth.js"></script>
@@ -156,13 +162,14 @@
               <td>${fmtDate(u.created_at)}</td>
               <td>
                 <div class="row-actions">
-                  <button data-act="rename" ${protectedAccount ? 'disabled' : ''}>Rename</button>
-                  <button data-act="password" ${protectedAccount ? 'disabled' : ''}>Reset password</button>
-                  <button data-act="delete" class="danger"
-                    ${(self || protectedAccount) ? 'disabled' : ''}>
-                    Delete
-                  </button>
-                </div>
+  <button data-act="view">View Profile</button>
+  <button data-act="rename" ${protectedAccount ? 'disabled' : ''}>Rename</button>
+  <button data-act="password" ${protectedAccount ? 'disabled' : ''}>Reset password</button>
+  <button data-act="delete" class="danger"
+    ${(self || protectedAccount) ? 'disabled' : ''}>
+    Delete
+  </button>
+</div>
               </td>
             </tr>
           `;
