@@ -102,8 +102,8 @@
   <script>
     const $ = (id) => document.getElementById(id);
     let meId;
-    let myRole;
-
+let myRole;
+let usersCache = [];
     const roleLabels = {
       super_admin: 'Super Admin',
       admin: 'Admin',
@@ -113,6 +113,7 @@
     async function load() {
       try {
         const { users, meId: id, myRole: role } = await api('/admin/users');
+        usersCache = users;
         meId = id;
         myRole = role;
 
@@ -196,6 +197,44 @@
       if (!act || act === 'role') return;
 
       const id = Number(tr.dataset.id);
+      if (act === 'view') {
+  const user = usersCache.find(u => u.id === id);
+  if (!user) return;
+
+  const fields = {
+    'Full Name': user.name,
+    'Email': user.email,
+    'Role': roleLabels[user.role] || user.role,
+    'Email Verified': user.email_verified ? 'Yes' : 'No',
+    'Date of Birth': user.date_of_birth,
+    'Gender': user.gender,
+    'Blood Group': user.blood_group,
+    'Nationality': user.nationality,
+    'Religion': user.religion,
+    'Phone': user.phone,
+    'Present Address': user.present_address,
+    'Permanent Address': user.permanent_address,
+    'Education': user.education,
+    'Occupation': user.occupation,
+    'Emergency Contact': user.emergency_contact_name,
+    'Emergency Phone': user.emergency_contact_phone,
+    'Joined': fmtDate(user.created_at)
+  };
+
+  $('profile-details').innerHTML = `
+    <h2>${esc(user.name)} — Profile</h2>
+    ${user.profile_picture_data
+      ? `<img src="data:${esc(user.profile_picture_mime)};base64,${user.profile_picture_data}"
+          alt="Profile picture" style="width:120px;height:120px;object-fit:cover;border-radius:50%">`
+      : '<p>No profile picture uploaded.</p>'}
+    ${Object.entries(fields).map(([label, value]) => `
+      <p><strong>${label}:</strong> ${value ? esc(String(value)) : 'Not provided'}</p>
+    `).join('')}
+  `;
+
+  $('profile-dialog').showModal();
+  return;
+}
 
       if (act === 'rename') {
         const name = prompt('New name', tr.dataset.name);
@@ -256,6 +295,9 @@
     });
 
     $('logout').onclick = logout;
+    $('close-profile').onclick = () => {
+  $('profile-dialog').close();
+};
 
     guard('admin').then((u) => {
       if (!u) return;
