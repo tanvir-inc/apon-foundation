@@ -7,7 +7,11 @@ export default async function handler(req, res) {
   try {
     const { email = '', password = '' } = req.body || {};
     const e = String(email).trim().toLowerCase();
-    const rows = await sql`SELECT id, name, email, role, password_hash FROM users WHERE email = ${e}`;
+    const rows = await sql`
+  SELECT id, name, email, role, password_hash, email_verified
+  FROM users
+  WHERE email = ${e}
+`;
     const u = rows[0];
     if (u && !u.password_hash) {
       return res.status(400).json({ error: 'This account uses Google. Choose "Continue with Google".' });
