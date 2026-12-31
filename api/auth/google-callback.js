@@ -29,19 +29,31 @@ export default async function handler(req, res) {
     const email = g.email.toLowerCase();
     let [user] = await sql`SELECT id, name, email, role FROM users WHERE email = ${email}`;
     if (user) {
-  await sql`
+  [user] = await sql`
     UPDATE users
     SET google_id = COALESCE(google_id, ${g.sub}),
-        email_verified = true
+        email_verified = true,
+        role = CASE
+          WHEN lower(email) = lower(${process.env.ADMIN_EMAIL || ''})
+          THEN 'super_admin'
+          ELSE role
+        END
     WHERE id = ${user.id}
+    RETURNING id, name, email, role
   `;
 } else {
-      [user] = await sql`
-  INSERT INTO users (name, email, google_id, role, email_verified)
-  VALUES (${g.name || email.split('@')[0]}, ${email}, ${g.sub}, ${roleFor(email)}, true)
-  RETURNING id, name, email, role
-`;
-    }
+  [user] = await sql`
+    INSERT INTO users (name, email, google_id, role, email_verified)
+    VALUES (
+      ${g.name || email.split('@')[0]},
+      ${email},
+      ${g.sub},
+      ${roleFor(email)},
+      true
+    )
+    RETURNING id, name, email, role
+  `;
+}
 
     await setSession(res, user);
     addCookie(res, 'oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/api/auth; Max-Age=0');
