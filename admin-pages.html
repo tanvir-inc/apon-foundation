@@ -328,7 +328,11 @@ tbody td {
         catch (err) { $('list-msg').textContent = err.message; }
       }
     });
-
+    $('new').onclick = () => {
+  edit(null);
+  $('editor-panel').scrollIntoView({ behavior: 'smooth' });
+  $('title').focus();
+};
     $('cancel-edit').onclick = () => {
   edit(null);
   $('editor-panel').scrollIntoView({ behavior: 'smooth' });
