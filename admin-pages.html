@@ -309,16 +309,67 @@ tbody td {
           <div><label for="title">Title</label><input id="title" required></div>
           <div><label for="slug">URL slug (optional)</label><input id="slug" placeholder="made from the title if empty"></div>
         </div>
-        <div class="editor-grid">
-          <div>
-            <label for="content">Page Content</label>
-<p class="field-hint">Write your page content below. You can use headings, paragraphs, lists and links.</p>
-            <textarea id="content" rows="16" placeholder="# Heading&#10;&#10;A paragraph with **bold**, *italic* and a [link](https://example.com).&#10;&#10;- List item&#10;&#10;![Image](/assets/apon_logo.jpeg)"></textarea>
-          </div>
-          <div><label>Preview</label><div class="box prose" id="preview"></div></div>
-        </div>
-        <label class="check"><input type="checkbox" id="published"> Published (visible to everyone)</label>
-        <label class="check"><input type="checkbox" id="show_in_nav"> Show in the site navigation (when published)</label>
+        <div class="content-workspace">
+  <div class="content-editor">
+    <div class="content-section-head">
+      <div>
+        <label for="content">Write your content</label>
+        <p>Use Markdown to format your page.</p>
+      </div>
+      <span class="editor-tag">EDITOR</span>
+    </div>
+
+    <textarea
+      id="content"
+      rows="20"
+      placeholder="# Welcome to APON Foundation
+
+Write your page introduction here...
+
+## Our Mission
+
+Describe your mission and activities.
+
+- First point
+- Second point
+
+[Learn more](https://example.com)"
+    ></textarea>
+
+    <p class="content-tip">Tip: Use # for headings, **bold** for bold text and - for bullet points.</p>
+  </div>
+
+  <div class="content-preview">
+    <div class="content-section-head">
+      <div>
+        <label>Live Preview</label>
+        <p>See how your content will look.</p>
+      </div>
+      <span class="preview-tag">LIVE</span>
+    </div>
+
+    <div class="box prose" id="preview">
+      <p class="muted">Your page preview will appear here.</p>
+    </div>
+  </div>
+</div>
+        <div class="publish-options">
+  <label class="publish-option">
+    <input type="checkbox" id="published">
+    <span>
+      <strong>Publish this page</strong>
+      <small>Make this page publicly accessible on the APON website.</small>
+    </span>
+  </label>
+
+  <label class="publish-option">
+    <input type="checkbox" id="show_in_nav">
+    <span>
+      <strong>Show in navigation</strong>
+      <small>Display this page in the website's navigation menu.</small>
+    </span>
+  </label>
+</div>
         <p class="msg" id="form-msg" role="status"></p>
         <div class="editor-actions">
   <button class="primary" style="max-width:220px" type="submit">Save page</button>
