@@ -119,10 +119,39 @@
   }
 
   .badge {
-    background: #77eb8315;
-    padding: .3rem .7rem;
-    border-radius: 20px;
-  }
+  display: inline-block;
+  background: #77eb8318;
+  color: #77eb83;
+  border: 1px solid #77eb8340;
+  padding: .35rem .75rem;
+  border-radius: 20px;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  min-width: 720px;
+}
+
+tbody td {
+  vertical-align: middle;
+}
+
+.row-actions button {
+  border-radius: 7px;
+  padding: .45rem .75rem;
+  font-size: .82rem;
+}
 
   @media(max-width: 650px) {
     .top {
