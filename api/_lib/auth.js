@@ -54,7 +54,18 @@ export async function getUser(req) {
 export async function requireAdmin(req, res) {
   const user = await getUser(req);
   if (!user) return void res.status(401).json({ error: 'Please log in.' });
-  if (user.role !== 'admin') return void res.status(403).json({ error: 'Admins only.' });
+  if (!['admin', 'super_admin'].includes(user.role)) {
+    return void res.status(403).json({ error: 'Admins only.' });
+  }
+  return user;
+}
+
+export async function requireSuperAdmin(req, res) {
+  const user = await getUser(req);
+  if (!user) return void res.status(401).json({ error: 'Please log in.' });
+  if (user.role !== 'super_admin') {
+    return void res.status(403).json({ error: 'Super Admins only.' });
+  }
   return user;
 }
 
