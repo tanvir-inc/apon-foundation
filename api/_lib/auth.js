@@ -1,13 +1,15 @@
 import { SignJWT, jwtVerify } from 'jose';
 import { sql } from './db.js';
 
-export const ROLES = ['user', 'admin'];
+export const ROLES = ['user', 'admin', 'super_admin'];
 const COOKIE = 'apon_session';
 const secret = () => new TextEncoder().encode(process.env.AUTH_SECRET);
 
 export const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 export const roleFor = (email) =>
-  process.env.ADMIN_EMAIL && email === process.env.ADMIN_EMAIL.trim().toLowerCase() ? 'admin' : 'user';
+  process.env.ADMIN_EMAIL && email === process.env.ADMIN_EMAIL.trim().toLowerCase()
+    ? 'super_admin'
+    : 'user';
 export const appUrl = (req) => process.env.APP_URL || `https://${req.headers.host}`;
 
 export function addCookie(res, cookie) {
