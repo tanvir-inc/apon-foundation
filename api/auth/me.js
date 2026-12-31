@@ -1,4 +1,3 @@
-
 import { sql } from '../_lib/db.js';
 import { getUser } from '../_lib/auth.js';
 
@@ -22,9 +21,15 @@ export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
       const rows = await sql`
-        SELECT ${sql.unsafe(PROFILE_FIELDS)}
-        FROM users WHERE id = ${user.id}
-      `;
+  SELECT
+    id, name, email, role, created_at,
+    date_of_birth, gender, blood_group, nationality, religion,
+    phone, present_address, permanent_address, education,
+    occupation, emergency_contact_name, emergency_contact_phone,
+    profile_picture_url
+  FROM users
+  WHERE id = ${user.id}
+`;
       return res.json({ user: rows[0] });
     }
 
