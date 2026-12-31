@@ -314,41 +314,94 @@ let usersCache = [];
 
       const id = Number(tr.dataset.id);
       if (act === 'view') {
-  const user = usersCache.find(u => u.id === id);
+  const user = usersCache.find(u => Number(u.id) === id);
   if (!user) return;
 
-  const fields = {
-    'Full Name': user.name,
-    'Email': user.email,
-    'Role': roleLabels[user.role] || user.role,
-    'Email Verified': user.email_verified ? 'Yes' : 'No',
-    'Date of Birth': user.date_of_birth,
-    'Gender': user.gender,
-    'Blood Group': user.blood_group,
-    'Nationality': user.nationality,
-    'Religion': user.religion,
-    'Phone': user.phone,
-    'Present Address': user.present_address,
-    'Permanent Address': user.permanent_address,
-    'Education': user.education,
-    'Occupation': user.occupation,
-    'Emergency Contact': user.emergency_contact_name,
-    'Emergency Phone': user.emergency_contact_phone,
-    'Joined': fmtDate(user.created_at)
-  };
+  const showField = (label, value) => `
+    <div class="profile-field">
+      <small>${label}</small>
+      <strong>${value ? esc(String(value)) : 'Not provided'}</strong>
+    </div>
+  `;
+
+  const sections = [
+    {
+      title: 'Account Information',
+      fields: [
+        ['Email', user.email],
+        ['Role', roleLabels[user.role] || user.role],
+        ['Email Verified', user.email_verified ? 'Yes' : 'No'],
+        ['Joined', fmtDate(user.created_at)]
+      ]
+    },
+    {
+      title: 'Personal Information',
+      fields: [
+        ['Date of Birth', user.date_of_birth],
+        ['Gender', user.gender],
+        ['Blood Group', user.blood_group],
+        ['Nationality', user.nationality],
+        ['Religion', user.religion]
+      ]
+    },
+    {
+      title: 'Contact Information',
+      fields: [
+        ['Phone', user.phone],
+        ['Present Address', user.present_address],
+        ['Permanent Address', user.permanent_address]
+      ]
+    },
+    {
+      title: 'Additional Information',
+      fields: [
+        ['Education', user.education],
+        ['Occupation', user.occupation],
+        ['Emergency Contact', user.emergency_contact_name],
+        ['Emergency Phone', user.emergency_contact_phone]
+      ]
+    }
+  ];
 
   $('profile-details').innerHTML = `
-    <h2>${esc(user.name)} — Profile</h2>
-    ${user.profile_picture_data
-      ? `<img src="data:${esc(user.profile_picture_mime)};base64,${user.profile_picture_data}"
-          alt="Profile picture" style="width:120px;height:120px;object-fit:cover;border-radius:50%">`
-      : '<p>No profile picture uploaded.</p>'}
-    ${Object.entries(fields).map(([label, value]) => `
-      <p><strong>${label}:</strong> ${value ? esc(String(value)) : 'Not provided'}</p>
+    <div class="profile-header">
+      ${user.profile_picture_data
+        ? `<img class="profile-avatar"
+            src="data:${esc(user.profile_picture_mime)};base64,${user.profile_picture_data}"
+            alt="Profile picture">`
+        : `<div class="profile-avatar"
+            style="display:grid;place-items:center;font-size:2rem;font-weight:bold;color:#8bd3a5">
+            ${esc((user.name || '?').charAt(0).toUpperCase())}
+          </div>`}
+      <div class="profile-heading">
+        <h2>${esc(user.name || 'Unnamed User')}</h2>
+        <p>${esc(user.email || '')}</p>
+        <p>${esc(roleLabels[user.role] || user.role)}</p>
+      </div>
+    </div>
+
+    ${sections.map(section => `
+      <div class="profile-section">
+        <h3>${section.title}</h3>
+        <div class="profile-fields">
+          ${section.fields.map(([label, value]) =>
+            showField(label, value)
+          ).join('')}
+        </div>
+      </div>
     `).join('')}
+
+    <div class="profile-close">
+      <button id="close-profile" type="button">Close Profile</button>
+    </div>
   `;
 
   $('profile-dialog').showModal();
+
+  $('close-profile').onclick = () => {
+    $('profile-dialog').close();
+  };
+
   return;
 }
 
