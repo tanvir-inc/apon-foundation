@@ -54,10 +54,44 @@ export default async function handler(req, res) {
         });
       }
 
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth) ||
-          Number.isNaN(Date.parse(dateOfBirth))) {
-        return res.status(400).json({ error: 'Enter a valid date of birth.' });
-      }
+      // Validate Bangladeshi mobile number
+if (!/^01[3-9]\d{8}$/.test(phone)) {
+  return res.status(400).json({
+    error: 'Enter a valid 11-digit Bangladeshi phone number.'
+  });
+}
+
+// Only Male and Female are accepted
+if (!['Male', 'Female'].includes(gender)) {
+  return res.status(400).json({
+    error: 'Gender must be Male or Female.'
+  });
+}
+
+// Validate date format and actual calendar date
+const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateOfBirth);
+
+if (!dateMatch) {
+  return res.status(400).json({
+    error: 'Enter a valid date of birth.'
+  });
+}
+
+const year = Number(dateMatch[1]);
+const month = Number(dateMatch[2]);
+const day = Number(dateMatch[3]);
+const dob = new Date(Date.UTC(year, month - 1, day));
+
+if (
+  dob.getUTCFullYear() !== year ||
+  dob.getUTCMonth() !== month - 1 ||
+  dob.getUTCDate() !== day ||
+  dateOfBirth > new Date().toISOString().slice(0, 10)
+) {
+  return res.status(400).json({
+    error: 'Invalid date of birth.'
+  });
+}
 
       const optional = (value) => String(value || '').trim() || null;
 
