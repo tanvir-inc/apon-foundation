@@ -1,18 +1,92 @@
+
 import { sql } from '../_lib/db.js';
 import { getUser } from '../_lib/auth.js';
 
+const PROFILE_FIELDS = `
+  id, name, email, role, created_at,
+  date_of_birth, gender, blood_group, nationality, religion,
+  phone, present_address, permanent_address, education,
+  occupation, emergency_contact_name, emergency_contact_phone,
+  profile_picture_url
+`;
+
 export default async function handler(req, res) {
   const user = await getUser(req);
+
   if (!user) {
-    // GET is used by the site nav to check login state, so logged-out is not an error
-    return req.method === 'GET' ? res.json({ user: null }) : res.status(401).json({ error: 'Not logged in.' });
+    return req.method === 'GET'
+      ? res.json({ user: null })
+      : res.status(401).json({ error: 'Not logged in.' });
   }
 
-  if (req.method === 'PATCH') {
-    const name = String(req.body?.name || '').trim();
-    if (!name) return res.status(400).json({ error: 'Enter your name.' });
-    const rows = await sql`UPDATE users SET name = ${name} WHERE id = ${user.id} RETURNING id, name, email, role, created_at`;
-    return res.json({ user: rows[0] });
+  try {
+    if (req.method === 'GET') {
+      const rows = await sql`
+        SELECT ${sql.unsafe(PROFILE_FIELDS)}
+        FROM users WHERE id = ${user.id}
+      `;
+      return res.json({ user: rows[0] });
+    }
+
+    if (req.method === 'PATCH') {
+      const body = req.body || {};
+
+      const name = String(body.name || '').trim();
+      const dateOfBirth = String(body.date_of_birth || '').trim();
+      const gender = String(body.gender || '').trim();
+      const bloodGroup = String(body.blood_group || '').trim();
+      const nationality = String(body.nationality || '').trim();
+      const religion = String(body.religion || '').trim();
+      const phone = String(body.phone || '').trim();
+      const presentAddress = String(body.present_address || '').trim();
+      const education = String(body.education || '').trim();
+
+      if (!name || !dateOfBirth || !gender || !bloodGroup ||
+          !nationality || !religion || !phone ||
+          !presentAddress || !education) {
+        return res.status(400).json({
+          error: 'Please complete all required profile fields.'
+        });
+      }
+
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth) ||
+          Number.isNaN(Date.parse(dateOfBirth))) {
+        return res.status(400).json({ error: 'Enter a valid date of birth.' });
+      }
+
+      const optional = (value) => String(value || '').trim() || null;
+
+      const rows = await sql`
+        UPDATE users SET
+          name = ${name},
+          date_of_birth = ${dateOfBirth},
+          gender = ${gender},
+          blood_group = ${bloodGroup},
+          nationality = ${nationality},
+          religion = ${religion},
+          phone = ${phone},
+          present_address = ${presentAddress},
+          permanent_address = ${optional(body.permanent_address)},
+          education = ${education},
+          occupation = ${optional(body.occupation)},
+          emergency_contact_name = ${optional(body.emergency_contact_name)},
+          emergency_contact_phone = ${optional(body.emergency_contact_phone)}
+        WHERE id = ${user.id}
+        RETURNING id, name, email, role, created_at,
+          date_of_birth, gender, blood_group, nationality, religion,
+          phone, present_address, permanent_address, education,
+          occupation, emergency_contact_name, emergency_contact_phone,
+          profile_picture_url
+      `;
+
+      return res.json({ user: rows[0] });
+    }
+
+    return res.status(405).json({ error: 'Method not allowed.' });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({
+      error: 'Could not load or save your profile. Please try again.'
+    });
   }
-  res.json({ user });
 }
